@@ -5,6 +5,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // API URL Configuration (Defaults to relative paths locally, or points to Render in production)
+  const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? ''
+    : 'https://decode-lab-internship-project-2.onrender.com';
+
   // ==========================================================================
   // 1. Initial State & DOM Elements Cache
   // ==========================================================================
@@ -357,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let data = [];
     try {
-      const response = await fetch(`/api/empathy-notes?persona=${personaKey}`);
+      const response = await fetch(`${API_BASE_URL}/api/empathy-notes?persona=${personaKey}`);
       if (!response.ok) throw new Error('API server returned error');
       data = await response.json();
       updateApiStatus(true, 'Connected');
@@ -401,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         try {
-          const response = await fetch(`/api/empathy-notes/${id}`, { method: 'DELETE' });
+          const response = await fetch(`${API_BASE_URL}/api/empathy-notes/${id}`, { method: 'DELETE' });
           if (response.ok) {
             note.remove();
             speakText("Note deleted from research board.");
@@ -455,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
-      const response = await fetch('/api/empathy-notes', {
+      const response = await fetch(`${API_BASE_URL}/api/empathy-notes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ persona, quadrant, text })
@@ -495,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadTasksState = async () => {
     try {
-      const response = await fetch('/api/tasks');
+      const response = await fetch(`${API_BASE_URL}/api/tasks`);
       if (!response.ok) throw new Error('API server returned error');
       tasks = await response.json();
       updateApiStatus(true, 'Connected');
@@ -590,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Server sync
         try {
-          const response = await fetch(`/api/tasks/${task.id}`, {
+          const response = await fetch(`${API_BASE_URL}/api/tasks/${task.id}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ completed: nextState })
@@ -616,7 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Server delete
         try {
-          const response = await fetch(`/api/tasks/${task.id}`, { method: 'DELETE' });
+          const response = await fetch(`${API_BASE_URL}/api/tasks/${task.id}`, { method: 'DELETE' });
           if (!response.ok) throw new Error('Failed server delete');
           updateApiStatus(true, 'Connected');
           speakText(`Deleted task: ${task.text}`);
@@ -654,7 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const response = await fetch('/api/tasks', {
+        const response = await fetch(`${API_BASE_URL}/api/tasks`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text })
