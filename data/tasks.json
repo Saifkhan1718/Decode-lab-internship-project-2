@@ -1,0 +1,37 @@
+[
+  {
+    "id": "task-research",
+    "text": "Conduct user research & construct Empathy Map (Pillar 1)",
+    "completed": false
+  },
+  {
+    "id": "task-grayscale",
+    "text": "Verify layout structure works in Grayscale wireframe mode (Pillar 1)",
+    "completed": false
+  },
+  {
+    "id": "task-semantics",
+    "text": "Structure document with proper HTML5 landmark tags (Pillar 3)",
+    "completed": false
+  },
+  {
+    "id": "task-grid",
+    "text": "Build macro layout blueprint using CSS Grid (Pillar 3)",
+    "completed": false
+  },
+  {
+    "id": "task-flexbox",
+    "text": "Assemble micro header components & cards via CSS Flexbox (Pillar 3)",
+    "completed": false
+  },
+  {
+    "id": "task-mobile-first",
+    "text": "Set mobile-first styles with min-width queries (768px / 1024px) (Pillar 3)",
+    "completed": false
+  },
+  {
+    "id": "task-wcag",
+    "text": "Verify AAA WCAG accessibility standards & focus paths (Audit)",
+    "completed": false
+  }
+]

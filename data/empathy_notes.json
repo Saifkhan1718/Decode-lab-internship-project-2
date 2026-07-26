@@ -1,0 +1,146 @@
+[
+  {
+    "id": "note-intern-says-1",
+    "persona": "intern",
+    "quadrant": "says",
+    "text": "I want to master web layouts without relying on heavy frontend frameworks."
+  },
+  {
+    "id": "note-intern-says-2",
+    "persona": "intern",
+    "quadrant": "says",
+    "text": "Is writing semantic HTML really that critical for AI parsers?"
+  },
+  {
+    "id": "note-intern-thinks-1",
+    "persona": "intern",
+    "quadrant": "thinks",
+    "text": "Will I design a layout that breaks on standard tablets?"
+  },
+  {
+    "id": "note-intern-thinks-2",
+    "persona": "intern",
+    "quadrant": "thinks",
+    "text": "Grounded aesthetics feel much warmer than sterile tech dashboards."
+  },
+  {
+    "id": "note-intern-does-1",
+    "persona": "intern",
+    "quadrant": "does",
+    "text": "Toggles Grid/Flex views in the sandbox to compare reflow layouts."
+  },
+  {
+    "id": "note-intern-does-2",
+    "persona": "intern",
+    "quadrant": "does",
+    "text": "Tests color contrast ratios against white canvas guidelines."
+  },
+  {
+    "id": "note-intern-feels-1",
+    "persona": "intern",
+    "quadrant": "feels",
+    "text": "Excited to build robust templates, but nervous about strict WCAG audits."
+  },
+  {
+    "id": "note-intern-feels-2",
+    "persona": "intern",
+    "quadrant": "feels",
+    "text": "Proud of writing lean, framework-free code."
+  },
+  {
+    "id": "note-mobile-says-1",
+    "persona": "mobile",
+    "quadrant": "says",
+    "text": "The website must load instantly on weak network connections."
+  },
+  {
+    "id": "note-mobile-says-2",
+    "persona": "mobile",
+    "quadrant": "says",
+    "text": "Everything needs to scale correctly when I rotate my smartphone."
+  },
+  {
+    "id": "note-mobile-thinks-1",
+    "persona": "mobile",
+    "quadrant": "thinks",
+    "text": "Why do web developers design layouts primarily on wide monitors?"
+  },
+  {
+    "id": "note-mobile-thinks-2",
+    "persona": "mobile",
+    "quadrant": "thinks",
+    "text": "If buttons are too small, my thumb touches two elements at once."
+  },
+  {
+    "id": "note-mobile-does-1",
+    "persona": "mobile",
+    "quadrant": "does",
+    "text": "Uses landscape smartphone viewports to browse documentation."
+  },
+  {
+    "id": "note-mobile-does-2",
+    "persona": "mobile",
+    "quadrant": "does",
+    "text": "Pinch-zooms text contents if font sizing is rigid."
+  },
+  {
+    "id": "note-mobile-feels-1",
+    "persona": "mobile",
+    "quadrant": "feels",
+    "text": "Frustrated by rigid grids that bleed off the mobile viewport side."
+  },
+  {
+    "id": "note-mobile-feels-2",
+    "persona": "mobile",
+    "quadrant": "feels",
+    "text": "Relieved when page layouts reflow to a clean single column."
+  },
+  {
+    "id": "note-a11y-says-1",
+    "persona": "a11y",
+    "quadrant": "says",
+    "text": "Proper landmarks like navigation and main sections act as my table of contents."
+  },
+  {
+    "id": "note-a11y-says-2",
+    "persona": "a11y",
+    "quadrant": "says",
+    "text": "Outline borders are my lighthouse on the screen."
+  },
+  {
+    "id": "note-a11y-thinks-1",
+    "persona": "a11y",
+    "quadrant": "thinks",
+    "text": "Will I get trapped in a focus ring without an escape key route?"
+  },
+  {
+    "id": "note-a11y-thinks-2",
+    "persona": "a11y",
+    "quadrant": "thinks",
+    "text": "Are these interactive charts actually readable by screen readers?"
+  },
+  {
+    "id": "note-a11y-does-1",
+    "persona": "a11y",
+    "quadrant": "does",
+    "text": "Traverses buttons and cards using only the Tab and Enter keys."
+  },
+  {
+    "id": "note-a11y-does-2",
+    "persona": "a11y",
+    "quadrant": "does",
+    "text": "Magnifies fonts to 150% to read small form labels."
+  },
+  {
+    "id": "note-a11y-feels-1",
+    "persona": "a11y",
+    "quadrant": "feels",
+    "text": "Empowered when design elements are fully accessible."
+  },
+  {
+    "id": "note-a11y-feels-2",
+    "persona": "a11y",
+    "quadrant": "feels",
+    "text": "Alienated when interactive elements are built of sterile empty divs."
+  }
+]

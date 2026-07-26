@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Craftsmanship: The Responsive Architecture Hub. Interactive execution workspace for DecodeLabs full-stack interns to master responsive frontend layout designs, semantics, accessibility guidelines, and WCAG compliance.">
+  <title>Digital Craftsmanship: The Responsive Architecture Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="app-body">
+
+  <div class="app-container">
+    <!-- ==========================================
+         Semantic Landmark: Header & Navigation
+         ========================================== -->
+    <header class="app-header" id="main-header">
+      <div class="header-branding">
+        <div class="logo-icon" aria-hidden="true">D</div>
+        <span class="logo-text">DecodeLabs</span>
+      </div>
+
+      <nav class="header-nav" id="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active" id="link-hero">Blueprint</a></li>
+          <li><a href="#toolkit-sandbox" class="nav-link" id="link-sandbox">Sandbox</a></li>
+          <li><a href="#empathy-map" class="nav-link" id="link-empathy">Empathy Map</a></li>
+          <li><a href="#checklist" class="nav-link" id="link-checklist">Task Board</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="btn-control" id="btn-theme-toggle" aria-label="Toggle light or dark theme" title="Toggle Theme">
+          <!-- Moon Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-dark"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="btn-control" id="btn-a11y-panel-open" aria-label="Open accessibility tools panel" title="Accessibility Panel">
+          <!-- Accessibility Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         Split Page Structure (Sidebar + Main Content)
+         ========================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Semantic Landmark: Sidebar -->
+      <aside class="app-sidebar" id="dashboard-sidebar">
+        <div class="sidebar-widget" id="widget-diagnostics">
+          <h2 class="sidebar-widget-title">Viewport Diagnostics</h2>
+          <div class="stat-item">
+            <span class="stat-label">Viewport Class:</span>
+            <span class="stat-value" id="val-viewport-class">Desktop</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Screen Width:</span>
+            <span class="stat-value" id="val-screen-width">1024px</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Grayscale Mode:</span>
+            <span class="stat-value" id="val-grayscale-status">Inactive</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">API Connection:</span>
+            <span class="stat-value" id="val-api-status" style="display: flex; align-items: center; gap: 6px;">
+              <span id="api-status-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #A5856F;"></span>
+              <span id="api-status-text">Checking...</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="sidebar-widget" id="widget-progress">
+          <h2 class="sidebar-widget-title">Checklist Progress</h2>
+          <div class="checklist-mini-progress">
+            <div class="stat-item">
+              <span class="stat-label">Project Completion:</span>
+              <span class="stat-value" id="val-mini-percent">0%</span>
+            </div>
+            <div class="progress-bar-outer" aria-hidden="true">
+              <div class="progress-bar-inner" id="mini-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget" id="widget-design-specs">
+          <h2 class="sidebar-widget-title">Palette Guide</h2>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="display: inline-block; width: 16px; height: 16px; border-radius: 4px; background-color: #A5856F;"></span>
+              <span style="font-size: 0.8rem;">Mocha Mousse</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="display: inline-block; width: 16px; height: 16px; border-radius: 4px; background-color: #A0D4E0;"></span>
+              <span style="font-size: 0.8rem;">Ethereal Blue</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="display: inline-block; width: 16px; height: 16px; border-radius: 4px; background-color: #F2F0EA;"></span>
+              <span style="font-size: 0.8rem;">Moonlit Grey</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Semantic Landmark: Main Content Area -->
+      <main class="app-content" id="main-content">
+        
+        <!-- Hero Section Section -->
+        <article class="hero-card" id="hero">
+          <span class="wireframe-label">article#hero</span>
+          <div class="hero-text-content">
+            <span class="hero-tag">Project 1: The Responsive Architecture</span>
+            <h1 class="hero-title">Build the Future of Digital Craftsmanship</h1>
+            <p class="hero-description">
+              Welcome to the DecodeLabs Internship execution environment. Your code determines who has access to information and how the world experiences it. Begin by constructing a digital layout that honors the Mobile-First paradigm.
+            </p>
+            <div class="hero-ctas">
+              <a href="#toolkit-sandbox" class="btn-primary" id="btn-hero-start">
+                Launch Layout Sandbox
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#empathy-map" class="btn-secondary" id="btn-hero-research">Start Soil Research</a>
+            </div>
+          </div>
+
+          <!-- Hero illustration showing mock metrics -->
+          <div class="hero-visual-card" id="hero-illustration">
+            <div class="visual-mockup-header">
+              <div class="dots" aria-hidden="true">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="visual-tag">DECODE_LABS</span>
+            </div>
+            <div style="text-align: center; margin: 0.25rem 0;" aria-hidden="true">
+              <img src="digital_craftsmanship_mockup.png" alt="Digital Craftsmanship Workspace Layout Illustration" style="width: 100%; height: auto; border-radius: var(--border-radius-sm); border: 1px solid var(--color-border); max-height: 160px; object-fit: cover;">
+            </div>
+            <div class="visual-mockup-body">
+              <div class="visual-stat-row">
+                <span>Accessibility Compliance</span>
+                <span class="visual-stat-val">WCAG AAA</span>
+              </div>
+              <div class="visual-stat-row">
+                <span>Layout System</span>
+                <span class="visual-stat-val">CSS Grid + Flex</span>
+              </div>
+              <div class="visual-stat-row">
+                <span>Colors</span>
+                <span class="visual-stat-val">Mocha / Blue / Grey</span>
+              </div>
+              <div class="visual-stat-row">
+                <span>Frameworks Allowed</span>
+                <span class="visual-stat-val">None (Vanilla JS Only)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Low Fidelity Grayscale Mode Banner -->
+        <article class="wireframe-banner-box" id="grayscale-banner">
+          <span class="wireframe-label">article#grayscale-banner</span>
+          <div class="wireframe-banner-text">
+            <h3>Pillar 1: Wireframe Soil Verification</h3>
+            <p><strong>The Golden Rule:</strong> If your user interface layout doesn't work in grayscale/black-and-white, color won't fix it. Strip all aesthetics to audit structural hierarchy.</p>
+            <div class="style-pill-container" aria-hidden="true">
+              <span class="style-pill">Mobile-First Flow</span>
+              <span class="style-pill">Font Scale Testing</span>
+              <span class="style-pill">Spatial Alignment Audit</span>
+            </div>
+          </div>
+          <button class="btn-wireframe" id="btn-grayscale-toggle" aria-pressed="false" aria-label="Toggle Grayscale Blueprint Layout View">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/><path d="M12 18a6 6 0 1 0 0-12v12Z"/></svg>
+            Toggle Wireframe Grayscale Mode
+          </button>
+        </article>
+
+        <!-- CSS Grid & Flexbox Layout Sandbox -->
+        <article class="sandbox-card" id="toolkit-sandbox">
+          <span class="wireframe-label">article#toolkit-sandbox</span>
+          <div class="sandbox-header">
+            <h2>Pillar 3: Macro & Micro Layout Simulator</h2>
+            <p>Configure layouts in real-time to master CSS Grid (for macro-structural panels) and Flexbox (for micro elements and cards content).</p>
+          </div>
+
+          <div class="sandbox-layout">
+            <div class="sandbox-controls-pane">
+              <div class="control-group">
+                <span class="control-label" id="label-layout-mode">Layout Engine (Macro)</span>
+                <div class="control-options-flex" role="group" aria-labelledby="label-layout-mode">
+                  <button class="btn-toggle active" id="btn-layout-grid" aria-pressed="true">CSS Grid</button>
+                  <button class="btn-toggle" id="btn-layout-flex" aria-pressed="false">CSS Flexbox</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label for="slider-grid-gap" class="control-label">Element Gap (Spacing)</label>
+                <div class="slider-control">
+                  <input type="range" id="slider-grid-gap" min="8" max="48" value="16" aria-valuemin="8" aria-valuemax="48" aria-valuenow="16">
+                  <span class="slider-val" id="val-grid-gap">16px</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label for="select-card-cols" class="control-label">Column Distribution (Desktop Grid)</label>
+                <select id="select-card-cols" class="form-select">
+                  <option value="1fr">1 Column (Single Flow)</option>
+                  <option value="repeat(2, 1fr)" selected>2 Columns (Equal Split)</option>
+                  <option value="repeat(3, 1fr)">3 Columns (Tight Grid)</option>
+                  <option value="repeat(auto-fit, minmax(200px, 1fr))">Fluid Auto-Fit Columns</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="input-item-count" class="control-label">Number of Elements in Area</label>
+                <div class="slider-control">
+                  <input type="range" id="input-item-count" min="2" max="6" value="4" aria-valuemin="2" aria-valuemax="6" aria-valuenow="4">
+                  <span class="slider-val" id="val-item-count">4 Cards</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sandbox-preview-outer">
+                <div class="sandbox-preview-header">
+                  <span>SANDBOX COMPONENT VIEWER</span>
+                  <span id="preview-width-indicator">Width: 100%</span>
+                </div>
+                <!-- Dynamic grid element target -->
+                <div class="sandbox-items-container" id="sandbox-preview-area" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+                  <!-- Dynamically populated by Javascript -->
+                </div>
+              </div>
+
+              <div style="margin-top: 1rem;">
+                <span class="control-label">Active CSS Blueprint Output</span>
+                <pre class="sandbox-code-output" id="sandbox-css-code">/* CSS Output will appear here */</pre>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Empathy Map Workspace -->
+        <article class="empathy-card" id="empathy-map">
+          <span class="wireframe-label">article#empathy-map</span>
+          <div class="sandbox-header">
+            <h2>Pillar 1: Empathy Map Persona Board</h2>
+            <p class="empathy-desc">Soil research builds the foundation. We don't guess user workflows, we study them. Load persona configurations to review empathy indicators, or add research sticky notes dynamically.</p>
+          </div>
+
+          <div class="empathy-setup-panel">
+            <span class="empathy-setup-label">Select Persona Template:</span>
+            <button class="btn-persona active" id="btn-persona-intern" data-persona="intern">First-time Intern</button>
+            <button class="btn-persona" id="btn-persona-mobile" data-persona="mobile">Mobile-Only Worker</button>
+            <button class="btn-persona" id="btn-persona-a11y" data-persona="a11y">Screen Reader User</button>
+          </div>
+
+          <!-- 4 Quadrants Grid -->
+          <div class="empathy-grid" id="empathy-quadrants-grid">
+            
+            <!-- Says Quadrant -->
+            <section class="empathy-quadrant says" id="quadrant-says" aria-labelledby="title-quad-says">
+              <div class="quadrant-header">
+                <h3 class="quadrant-title" id="title-quad-says">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  What They Say
+                </h3>
+              </div>
+              <div class="notes-container" id="notes-says">
+                <!-- Javascript stickies go here -->
+              </div>
+            </section>
+
+            <!-- Thinks Quadrant -->
+            <section class="empathy-quadrant thinks" id="quadrant-thinks" aria-labelledby="title-quad-thinks">
+              <div class="quadrant-header">
+                <h3 class="quadrant-title" id="title-quad-thinks">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  What They Think
+                </h3>
+              </div>
+              <div class="notes-container" id="notes-thinks">
+                <!-- Javascript stickies go here -->
+              </div>
+            </section>
+
+            <!-- Does Quadrant -->
+            <section class="empathy-quadrant does" id="quadrant-does" aria-labelledby="title-quad-does">
+              <div class="quadrant-header">
+                <h3 class="quadrant-title" id="title-quad-does">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  What They Do
+                </h3>
+              </div>
+              <div class="notes-container" id="notes-does">
+                <!-- Javascript stickies go here -->
+              </div>
+            </section>
+
+            <!-- Feels Quadrant -->
+            <section class="empathy-quadrant feels" id="quadrant-feels" aria-labelledby="title-quad-feels">
+              <div class="quadrant-header">
+                <h3 class="quadrant-title" id="title-quad-feels">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  What They Feel
+                </h3>
+              </div>
+              <div class="notes-container" id="notes-feels">
+                <!-- Javascript stickies go here -->
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Add Note Form tool -->
+          <div class="empathy-form-box">
+            <h3 style="font-size: 1.05rem;">Input Research Finding</h3>
+            <div class="form-row-double">
+              <div class="form-row">
+                <label for="select-note-quadrant" class="control-label">Quadrant Target</label>
+                <select id="select-note-quadrant" class="form-select">
+                  <option value="says">Says (Verbal Quotes)</option>
+                  <option value="thinks">Thinks (Internal Intentions)</option>
+                  <option value="does">Does (Physical Actions)</option>
+                  <option value="feels">Feels (Emotional Triggers)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="input-note-text" class="control-label">Sticky Note Content</label>
+                <input type="text" id="input-note-text" class="form-input" placeholder="e.g. Tries to navigate via keyboard only..." required>
+              </div>
+            </div>
+            <button class="btn-add-note" id="btn-add-empathy-note">Pin Note to Board</button>
+          </div>
+        </article>
+
+        <!-- Checklist Onboarding Task list -->
+        <article class="checklist-card" id="checklist">
+          <span class="wireframe-label">article#checklist</span>
+          <div class="sandbox-header">
+            <h2>Intern Checklist Onboarding</h2>
+            <p>Complete the responsive structure guidelines for Project 1: The Responsive Architecture. Check off completed items to calculate your execution score.</p>
+          </div>
+
+          <div class="checklist-layout">
+            <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+              <ul class="checklist-items" id="checklist-items-area">
+                <!-- Dynamically generated with checkboxes -->
+              </ul>
+              <div style="display: flex; gap: 8px; align-items: center; width: 100%; max-width: 500px;">
+                <label for="input-new-task" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Add custom onboarding task</label>
+                <input type="text" id="input-new-task" class="form-input" placeholder="e.g. Audit ARIA landmarks in Header..." style="flex-grow: 1; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--color-border); font-family: var(--font-family);">
+                <button class="btn-add-note" id="btn-add-task" style="margin: 0; padding: 0.6rem 1.2rem; font-weight: 600; cursor: pointer; white-space: nowrap;">Add Task</button>
+              </div>
+            </div>
+
+            <!-- SVG Circular Progress Tracker -->
+            <div class="progress-pane" id="progress-indicator-pane">
+              <div class="progress-indicator">
+                <svg class="svg-ring" width="140" height="140" aria-hidden="true">
+                  <circle class="ring-bg" cx="70" cy="70" r="60"></circle>
+                  <circle class="ring-progress" id="svg-ring-filled" cx="70" cy="70" r="60"></circle>
+                </svg>
+                <span class="progress-label-value" id="progress-percentage-label">0%</span>
+              </div>
+              <div class="progress-pane-desc" id="progress-text-evaluation">
+                Project initialized. Complete wireframe configurations and semantics to gain score.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Mobile-First Tab Sticky Nav Bar (Pillar 3: The Framework layout bottom wireframe) -->
+    <nav class="bottom-nav" id="mobile-bottom-tabs" aria-label="Mobile Bottom Navigation Bar">
+      <ul class="bottom-nav-list">
+        <li class="bottom-nav-item">
+          <a href="#hero" class="bottom-nav-link active" id="tab-hero">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="#toolkit-sandbox" class="bottom-nav-link" id="tab-sandbox">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Sandbox</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="#empathy-map" class="bottom-nav-link" id="tab-empathy">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 1 0 10 10V2Z"/><path d="M17 21a5 5 0 1 0-10-10v10Z"/></svg>
+            <span>Empathy</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="#checklist" class="bottom-nav-link" id="tab-checklist">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tasks</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ==========================================
+         Semantic Landmark: Footer
+         ========================================== -->
+    <footer class="app-footer" id="main-footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="logo-icon" aria-hidden="true">D</div>
+          <span class="logo-text">DecodeLabs Intern Program</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#hero" id="footer-link-home">Home</a></li>
+          <li><a href="#toolkit-sandbox" id="footer-link-sandbox">Sandbox Layout</a></li>
+          <li><a href="#empathy-map" id="footer-link-empathy">Empathy Map</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener" id="footer-link-github">Github Repository</a></li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size: 0.85rem; color: var(--color-mocha-light); margin-top: 1rem;">
+          &copy; 2026 DecodeLabs. Handcrafted with warm, grounded elements adhering to WCAG 2.1 accessibility guidelines.
+        </p>
+      </div>
+      <div class="footer-badges" aria-label="Compliance Status Badges">
+        <span class="badge" id="badge-wcag">WCAG 2.1 AAA Compliant</span>
+        <span class="badge" id="badge-semantic">Semantic HTML5 Certified</span>
+        <span class="badge" id="badge-mobile">Mobile First Design</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       Accessibility Panel Tool (Side Drawer)
+       ========================================== -->
+  <section class="a11y-panel" id="a11y-drawer-panel" aria-labelledby="title-a11y-panel">
+    <button class="a11y-toggle-tab" id="btn-a11y-tab-toggle" aria-label="Toggle accessibility panel settings drawer" aria-expanded="false">
+      <!-- Human Icon SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+    </button>
+    <div class="a11y-panel-header">
+      <h2 style="font-size: 1.15rem; color: var(--color-mocha-deep);" id="title-a11y-panel">Accessibility Options</h2>
+      <button class="btn-close-a11y" id="btn-a11y-panel-close" aria-label="Close accessibility panel" title="Close Panel">&times;</button>
+    </div>
+
+    <!-- Font Sizing controls -->
+    <div class="control-group">
+      <span class="control-label">Text Zoom</span>
+      <div class="a11y-control-row">
+        <button class="btn-a11y-size" id="btn-font-decrease" aria-label="Decrease Font Size" title="Font Smaller">A-</button>
+        <button class="btn-a11y-size" id="btn-font-reset" aria-label="Reset Font Size to default" title="Font Reset">Reset</button>
+        <button class="btn-a11y-size" id="btn-font-increase" aria-label="Increase Font Size" title="Font Larger">A+</button>
+      </div>
+    </div>
+
+    <!-- Toggle high contrast -->
+    <div class="control-group">
+      <span class="control-label">High Contrast Overrides</span>
+      <button class="btn-toggle" id="btn-high-contrast-toggle" aria-pressed="false">Enable High Contrast Mode</button>
+    </div>
+
+    <!-- Enhance Focus indicator outline -->
+    <div class="control-group">
+      <span class="control-label">Focus Accessibility</span>
+      <button class="btn-toggle" id="btn-enhanced-focus-toggle" aria-pressed="false">Highlight Active Focus Element</button>
+    </div>
+
+    <!-- Audio Screen Reader simulator voice -->
+    <div class="control-group">
+      <span class="control-label">Auditory Text Assist</span>
+      <button class="btn-toggle" id="btn-audio-speak-toggle" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="4" height="2" rx="1"/><rect x="17" y="11" width="4" height="2" rx="1"/><path d="M12 6v12"/><path d="M8 8v8"/><path d="M16 8v8"/></svg>
+        Enable Sound Narrator
+      </button>
+      <p style="font-size: 0.75rem; margin-top: 4px; color: var(--color-mocha-light);">When enabled, click on cards to hear their descriptions spoken aloud.</p>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
